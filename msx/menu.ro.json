@@ -10,6 +10,10 @@
     {
       "label": "Moldova",
       "data": "https://msx.benzac.de/services/m3u.php?type=video&url=https://raw.githubusercontent.com/iptv-org/iptv/master/streams/md.m3u"
+    },
+    {
+      "label": "Stingray",
+      "data": "https://msx.benzac.de/services/m3u.php?type=video&url=https://raw.githubusercontent.com/iptv-org/iptv/refs/heads/master/streams/ca_stingray.m3u"
     }
   ]
 }

@@ -32,4 +32,16 @@ Available on:
 
 
 
+On the TV, use the Media Station X app if it’s available for your TV platform:
+
+    Install and open Media Station X.
+    Go to Settings → Start Parameter → Setup.
+    Set the security lock for HTTPS, then enter lrbastro.github.io as the host.
+    Set the start parameter to menu:https://lrbastro.github.io/deceneu/msx/menu.ro.json, then save and restart the app.
+
+That’s the app’s setup flow for loading a menu hosted on GitHub Pages. GitHub You can also try opening your full 
+msx.benzac.de/?start=menu:... link in the TV’s web browser, but the MSX app is the intended way to load it on a TV.
+
+If the menu opens but selecting a channel doesn’t play, the stream itself may be unavailable or unsupported by that TV; loading the menu and successfully playing each M3U8 stream are separate steps.
+
 

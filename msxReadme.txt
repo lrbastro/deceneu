@@ -42,6 +42,8 @@ On the TV, use the Media Station X app if it’s available for your TV platform:
 That’s the app’s setup flow for loading a menu hosted on GitHub Pages. GitHub You can also try opening your full 
 msx.benzac.de/?start=menu:... link in the TV’s web browser, but the MSX app is the intended way to load it on a TV.
 
+Try opening ***** https://lrbastro.github.io/deceneu/msx/data/index.html ***** link in the TV’s web browser
+
 If the menu opens but selecting a channel doesn’t play, the stream itself may be unavailable or unsupported by that TV; loading the menu and successfully playing each M3U8 stream are separate steps.
 
 

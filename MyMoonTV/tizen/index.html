@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MoonTV</title>
+    <script>
+      window.vc_request_action = window.vc_request_action || function () {};
+      window.onerror = function (msg, url, line) {
+        if (String(msg).indexOf('vc_request_action') !== -1) return true;
+        var el = document.getElementById('boot-err');
+        if (el) el.innerText = 'Error: ' + msg + ' (line ' + line + ')';
+      };
+      if (window.location.protocol === 'file:') {
+        document.write('<script type="text/javascript" src="$WEBAPIS/webapis/webapis.js"><\/script>');
+      }
+    </script>
+  </head>
+  <body style="background:#0b0d12;color:#fff;">
+    <div id="boot-err" style="position:fixed;top:10px;left:10px;color:#ff6b6b;font-size:18px;z-index:9999;"></div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

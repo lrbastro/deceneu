@@ -1,0 +1,12 @@
+{
+  "name": "moontv",
+  "private": true,
+  "scripts": {
+    "server": "npm --prefix backend start",
+    "dev:tv": "npm --prefix tizen run dev",
+    "build:tv": "npm --prefix tizen run build"
+  },
+  "dependencies": {
+    "@noriginmedia/norigin-spatial-navigation": "^3.4.0"
+  }
+}

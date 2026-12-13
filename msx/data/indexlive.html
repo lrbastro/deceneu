@@ -62,7 +62,7 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
     .settings-panel.open { display: block; }
     .settings-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 12px;
       margin-top: 10px;
     }
@@ -234,13 +234,6 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
           <button class="btn" id="saveStBtn">Connect</button>
         </div>
       </div>
-      <div class="setting-card">
-        <label>Optional CORS Proxy Prefix (Desktop Browser)</label>
-        <div class="setting-row">
-          <input id="proxyInput" type="text" placeholder="Blank for TV, or https://corsproxy.io" />
-          <button class="btn" id="saveProxyBtn">Save</button>
-        </div>
-      </div>
     </div>
     <div class="settings-status" id="settingsStatus"></div>
   </section>
@@ -282,7 +275,6 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
 
     const CATEGORIES = ["All", "Romania", "Moldova", "Stingray"];
     let sources = loadSavedSources();
-    let proxyPrefix = localStorage.getItem("moontv_cors_proxy") || "";
     let allChannels = [];
     let filtered = [];
     let activeCategory = "All";
@@ -301,7 +293,6 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
     const roInput = document.getElementById("roInput");
     const mdInput = document.getElementById("mdInput");
     const stInput = document.getElementById("stInput");
-    const proxyInput = document.getElementById("proxyInput");
     const searchInput = document.getElementById("searchInput");
 
     const catBar = document.getElementById("catBar");
@@ -332,7 +323,6 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
       roInput.value = sources.Romania;
       mdInput.value = sources.Moldova;
       stInput.value = sources.Stingray;
-      proxyInput.value = proxyPrefix;
     }
 
     syncInputs();
@@ -367,11 +357,6 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
     document.getElementById("saveRoBtn").addEventListener("click", () => saveSource("Romania", roInput.value));
     document.getElementById("saveMdBtn").addEventListener("click", () => saveSource("Moldova", mdInput.value));
     document.getElementById("saveStBtn").addEventListener("click", () => saveSource("Stingray", stInput.value));
-    document.getElementById("saveProxyBtn").addEventListener("click", () => {
-      proxyPrefix = proxyInput.value.trim();
-      localStorage.setItem("moontv_cors_proxy", proxyPrefix);
-      settingsStatus.textContent = proxyPrefix ? "CORS proxy prefix saved!" : "CORS proxy cleared (Direct mode).";
-    });
 
     function parseM3u(text, groupName, startIdx) {
       const lines = text.split(/\r?\n/);
@@ -461,11 +446,10 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
     function playChannel(ch) {
       if (!ch) return;
       playingId = ch.id;
-      const rawUrl = ch.url;
-      const streamUrl = proxyPrefix ? proxyPrefix + encodeURIComponent(rawUrl) : rawUrl;
+      const streamUrl = ch.url;
 
       chTitle.textContent = ch.name;
-      chSub.textContent = `${ch.group} | ${rawUrl}`;
+      chSub.textContent = `${ch.group} | ${streamUrl}`;
       statusMsg.textContent = `Loading ${ch.name}...`;
 
       if (hlsInstance) {
@@ -473,20 +457,11 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
         hlsInstance = null;
       }
 
-      const tryNativeFallback = () => {
-        if (hlsInstance) {
-          hlsInstance.destroy();
-          hlsInstance = null;
-        }
-        video.src = streamUrl;
-        video.play().then(() => {
-          statusMsg.textContent = `LIVE (Native) | ${ch.name}`;
-        }).catch(() => {
-          statusMsg.textContent = "Blocked by browser CORS or stream offline - try TV browser or set CORS Proxy in Settings";
-        });
-      };
+      const canPlayNativeHls = Boolean(
+        video.canPlayType("application/vnd.apple.mpegurl") || video.canPlayType("application/x-mpegURL")
+      );
 
-      if (typeof Hls !== "undefined" && Hls.isSupported() && (rawUrl.includes(".m3u8") || !video.canPlayType("application/vnd.apple.mpegurl"))) {
+      if (typeof Hls !== "undefined" && Hls.isSupported() && (streamUrl.includes(".m3u8") || !canPlayNativeHls)) {
         hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
         hlsInstance.loadSource(streamUrl);
         hlsInstance.attachMedia(video);
@@ -496,11 +471,16 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
         });
         hlsInstance.on(Hls.Events.ERROR, (_, data) => {
           if (data.fatal) {
-            tryNativeFallback();
+            statusMsg.textContent = `Stream blocked by CORS or offline (${data.details})`;
           }
         });
       } else {
-        tryNativeFallback();
+        video.src = streamUrl;
+        video.play().then(() => {
+          statusMsg.textContent = `LIVE | ${ch.name}`;
+        }).catch(() => {
+          statusMsg.textContent = "Stream unavailable or blocked by browser CORS";
+        });
       }
     }
 

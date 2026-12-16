@@ -58,42 +58,44 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
       background: #11192b;
       border-bottom: 1px solid #1e293b;
       padding: 16px 24px;
+      max-height: 55vh;
+      overflow-y: auto;
     }
     .settings-panel.open { display: block; }
     .settings-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 12px;
+      gap: 10px;
       margin-top: 10px;
     }
     .setting-card {
       background: #0f172a;
       border: 1px solid #1e293b;
       border-radius: 8px;
-      padding: 12px;
+      padding: 10px;
     }
     .setting-card label {
       display: block;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       color: #94a3b8;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
-    .setting-row { display: flex; gap: 8px; }
+    .setting-row { display: flex; gap: 6px; }
     .setting-row input {
       flex: 1;
       background: #1e293b;
       border: 1px solid #334155;
       color: #fff;
-      padding: 8px 10px;
+      padding: 7px 9px;
       border-radius: 6px;
-      font-size: 13px;
+      font-size: 12px;
     }
     .settings-status { margin-top: 10px; font-size: 13px; color: #38bdf8; }
 
     .main { display: flex; flex: 1; overflow: hidden; }
     .sidebar {
-      width: 350px;
+      width: 390px;
       background: #0f172a;
       border-right: 1px solid #1e293b;
       display: flex;
@@ -101,19 +103,19 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
     }
     .cat-bar {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       padding: 10px;
       background: #131c31;
       border-bottom: 1px solid #1e293b;
+      flex-wrap: wrap;
     }
     .cat-btn {
-      flex: 1;
-      padding: 7px 6px;
+      padding: 6px 9px;
       background: #1e293b;
       border: 1px solid transparent;
       color: #cbd5e1;
       border-radius: 6px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -128,7 +130,7 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
       padding: 10px 12px;
       border-radius: 8px;
       margin-bottom: 4px;
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
@@ -191,7 +193,7 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
       gap: 12px;
     }
     .ch-title { font-size: 20px; font-weight: 700; }
-    .ch-sub { color: #94a3b8; font-size: 14px; margin-top: 4px; word-break: break-all; }
+    .ch-sub { color: #94a3b8; font-size: 13px; margin-top: 4px; word-break: break-all; }
   </style>
 </head>
 <body>
@@ -212,47 +214,13 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
         <button class="btn secondary" id="closeSettingsBtn">Close</button>
       </div>
     </div>
-    <div class="settings-grid">
-      <div class="setting-card">
-        <label>Romania M3U Link</label>
-        <div class="setting-row">
-          <input id="roInput" type="text" />
-          <button class="btn" id="saveRoBtn">Connect</button>
-        </div>
-      </div>
-      <div class="setting-card">
-        <label>Moldova M3U Link</label>
-        <div class="setting-row">
-          <input id="mdInput" type="text" />
-          <button class="btn" id="saveMdBtn">Connect</button>
-        </div>
-      </div>
-      <div class="setting-card">
-        <label>Stingray M3U Link</label>
-        <div class="setting-row">
-          <input id="stInput" type="text" />
-          <button class="btn" id="saveStBtn">Connect</button>
-        </div>
-      </div>
-      <div class="setting-card">
-        <label>Optional CORS Proxy Prefix (Desktop Browser)</label>
-        <div class="setting-row">
-          <input id="proxyInput" type="text" placeholder="Blank for TV, or https://corsproxy.io" />
-          <button class="btn" id="saveProxyBtn">Save</button>
-        </div>
-      </div>
-    </div>
+    <div class="settings-grid" id="settingsGrid"></div>
     <div class="settings-status" id="settingsStatus"></div>
   </section>
 
   <div class="main">
     <aside class="sidebar">
-      <div class="cat-bar" id="catBar">
-        <button class="cat-btn active" data-cat="All">All</button>
-        <button class="cat-btn" data-cat="Romania">Romania</button>
-        <button class="cat-btn" data-cat="Moldova">Moldova</button>
-        <button class="cat-btn" data-cat="Stingray">Stingray</button>
-      </div>
+      <div class="cat-bar" id="catBar"></div>
       <div class="channel-list" id="channelList"></div>
     </aside>
 
@@ -267,7 +235,11 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
           <div class="ch-title" id="chTitle">No Channel Selected</div>
           <div class="ch-sub" id="chSub">Use Up/Down arrows to browse channels, Left/Right to switch categories, and Enter to play.</div>
         </div>
-        <button class="btn secondary" id="fsBtn">Full Screen</button>
+        <div style="display:flex; gap:8px; flex-shrink:0;">
+          <button class="btn secondary" id="copyUrlBtn">Copy URL</button>
+          <a class="btn secondary" id="vlcBtn" href="#" style="text-decoration:none; display:inline-flex; align-items:center;">Open in VLC</a>
+          <button class="btn secondary" id="fsBtn">Full Screen</button>
+        </div>
       </div>
     </section>
   </div>
@@ -275,12 +247,19 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
   <script>
     const RAW_GH = "https://" + ["raw", "githubusercontent", "com"].join(".");
     const DEFAULT_SOURCES = {
-      Romania: RAW_GH + "/iptv-org/iptv/refs/heads/master/streams/ro.m3u",
-      Moldova: RAW_GH + "/iptv-org/iptv/master/streams/md.m3u",
-      Stingray: RAW_GH + "/iptv-org/iptv/refs/heads/master/streams/ca_stingray.m3u",
+      "Romania": RAW_GH + "/iptv-org/iptv/master/streams/ro.m3u",
+      "Moldova": RAW_GH + "/iptv-org/iptv/master/streams/md.m3u",
+      "Stingray": RAW_GH + "/iptv-org/iptv/master/streams/ca_stingray.m3u",
+      "Google TV": RAW_GH + "/iptv-org/iptv/master/streams/us_googletv.m3u",
+      "LG US": "https://raw.githubusercontent.com/BuddyChewChew/lg-playlist-generator/refs/heads/main/lg_channels_us.m3u",
+      "LG CA": RAW_GH + "/iptv-org/iptv/master/streams/ca_lg.m3u",
+      "LG UK": RAW_GH + "/iptv-org/iptv/master/streams/gb_lg.m3u",
+      "Samsung US": RAW_GH + "/iptv-org/iptv/master/streams/us_samsung.m3u"
     };
 
-    const CATEGORIES = ["All", "Romania", "Moldova", "Stingray"];
+    const SOURCE_KEYS = Object.keys(DEFAULT_SOURCES);
+    const CATEGORIES = ["All", ...SOURCE_KEYS];
+
     let sources = loadSavedSources();
     let proxyPrefix = localStorage.getItem("moontv_cors_proxy") || "";
     let allChannels = [];
@@ -289,19 +268,16 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
     let searchQuery = "";
     let focusedIdx = 0;
     let playingId = null;
+    let currentRawUrl = "";
     let hlsInstance = null;
 
     const settingsPanel = document.getElementById("settingsPanel");
+    const settingsGrid = document.getElementById("settingsGrid");
     const settingsToggleBtn = document.getElementById("settingsToggleBtn");
     const closeSettingsBtn = document.getElementById("closeSettingsBtn");
     const resetDefaultsBtn = document.getElementById("resetDefaultsBtn");
     const refreshBtn = document.getElementById("refreshBtn");
     const settingsStatus = document.getElementById("settingsStatus");
-
-    const roInput = document.getElementById("roInput");
-    const mdInput = document.getElementById("mdInput");
-    const stInput = document.getElementById("stInput");
-    const proxyInput = document.getElementById("proxyInput");
     const searchInput = document.getElementById("searchInput");
 
     const catBar = document.getElementById("catBar");
@@ -311,37 +287,88 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
     const chTitle = document.getElementById("chTitle");
     const chSub = document.getElementById("chSub");
     const fsBtn = document.getElementById("fsBtn");
+    const vlcBtn = document.getElementById("vlcBtn");
+    const copyUrlBtn = document.getElementById("copyUrlBtn");
 
     function loadSavedSources() {
       try {
-        const raw = localStorage.getItem("moontv_singlefile_sources");
+        const raw = localStorage.getItem("moontv_multi_sources_v1");
         if (raw) {
           const parsed = JSON.parse(raw);
-          for (const k of ["Romania", "Moldova", "Stingray"]) {
-            if (!parsed[k] || !parsed[k].includes("raw.") || !parsed[k].endsWith(".m3u") || parsed[k].includes(".m3u/")) {
-              parsed[k] = DEFAULT_SOURCES[k];
+          const merged = { ...DEFAULT_SOURCES };
+          for (const k of SOURCE_KEYS) {
+            if (parsed[k] && typeof parsed[k] === "string" && parsed[k].includes(".m3u") && !parsed[k].includes(".m3u/")) {
+              merged[k] = parsed[k];
             }
           }
-          return { ...DEFAULT_SOURCES, ...parsed };
+          return merged;
         }
       } catch {}
       return { ...DEFAULT_SOURCES };
     }
 
-    function syncInputs() {
-      roInput.value = sources.Romania;
-      mdInput.value = sources.Moldova;
-      stInput.value = sources.Stingray;
-      proxyInput.value = proxyPrefix;
+    function renderCatBar() {
+      catBar.innerHTML = CATEGORIES.map(cat =>
+        `<button class="cat-btn ${activeCategory === cat ? "active" : ""}" data-cat="${cat}">${cat}</button>`
+      ).join("");
+      catBar.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderCatBar();
+          focusedIdx = 0;
+          renderChannels();
+        });
+      });
     }
 
-    syncInputs();
+    function renderSettingsCards() {
+      settingsGrid.innerHTML = SOURCE_KEYS.map((key, i) => `
+        <div class="setting-card">
+          <label>${key} M3U Link</label>
+          <div class="setting-row">
+            <input id="srcInput_${i}" type="text" value="${sources[key] || ""}" />
+            <button class="btn" data-save-idx="${i}">Connect</button>
+          </div>
+        </div>
+      `).join("") + `
+        <div class="setting-card">
+          <label>Optional CORS Proxy Prefix (Desktop Browser)</label>
+          <div class="setting-row">
+            <input id="proxyInput" type="text" value="${proxyPrefix}" placeholder="Blank for TV, or https://corsproxy.io" />
+            <button class="btn" id="saveProxyBtn">Save</button>
+          </div>
+        </div>
+      `;
+
+      settingsGrid.querySelectorAll("[data-save-idx]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const idx = Number(btn.dataset.saveIdx);
+          const key = SOURCE_KEYS[idx];
+          const val = document.getElementById(`srcInput_${idx}`).value.trim();
+          sources[key] = val;
+          localStorage.setItem("moontv_multi_sources_v1", JSON.stringify(sources));
+          settingsStatus.textContent = `Connecting ${key}...`;
+          await loadAllPlaylists();
+          const count = allChannels.filter(c => c.group === key).length;
+          settingsStatus.textContent = `${key} connected! (${count} ${key} channels, ${allChannels.length} total)`;
+        });
+      });
+
+      document.getElementById("saveProxyBtn").addEventListener("click", () => {
+        proxyPrefix = document.getElementById("proxyInput").value.trim();
+        localStorage.setItem("moontv_cors_proxy", proxyPrefix);
+        settingsStatus.textContent = proxyPrefix ? "CORS proxy prefix saved!" : "CORS proxy cleared (Direct mode).";
+      });
+    }
+
+    renderCatBar();
+    renderSettingsCards();
 
     function toggleSettings(forceState) {
       const next = typeof forceState === "boolean" ? forceState : !settingsPanel.classList.contains("open");
       settingsPanel.classList.toggle("open", next);
       settingsToggleBtn.classList.toggle("active", next);
-      if (next) syncInputs();
+      if (next) renderSettingsCards();
     }
 
     settingsToggleBtn.addEventListener("click", () => toggleSettings());
@@ -349,28 +376,10 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
 
     resetDefaultsBtn.addEventListener("click", async () => {
       sources = { ...DEFAULT_SOURCES };
-      localStorage.setItem("moontv_singlefile_sources", JSON.stringify(sources));
-      syncInputs();
-      settingsStatus.textContent = "Reset to default Romania, Moldova, and Stingray links.";
+      localStorage.setItem("moontv_multi_sources_v1", JSON.stringify(sources));
+      renderSettingsCards();
+      settingsStatus.textContent = "Reset all playlist links to defaults.";
       await loadAllPlaylists();
-    });
-
-    async function saveSource(region, urlVal) {
-      sources[region] = urlVal.trim();
-      localStorage.setItem("moontv_singlefile_sources", JSON.stringify(sources));
-      settingsStatus.textContent = `Connecting ${region}...`;
-      await loadAllPlaylists();
-      const count = allChannels.filter(c => c.group === region).length;
-      settingsStatus.textContent = `${region} connected! (${count} ${region} channels, ${allChannels.length} total)`;
-    }
-
-    document.getElementById("saveRoBtn").addEventListener("click", () => saveSource("Romania", roInput.value));
-    document.getElementById("saveMdBtn").addEventListener("click", () => saveSource("Moldova", mdInput.value));
-    document.getElementById("saveStBtn").addEventListener("click", () => saveSource("Stingray", stInput.value));
-    document.getElementById("saveProxyBtn").addEventListener("click", () => {
-      proxyPrefix = proxyInput.value.trim();
-      localStorage.setItem("moontv_cors_proxy", proxyPrefix);
-      settingsStatus.textContent = proxyPrefix ? "CORS proxy prefix saved!" : "CORS proxy cleared (Direct mode).";
     });
 
     function parseM3u(text, groupName, startIdx) {
@@ -384,7 +393,7 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
           const nameMatch = line.match(/,(.*)$/);
           const idMatch = line.match(/tvg-id="([^"]*)"/i);
           current = {
-            id: `${groupName.toLowerCase()}-${startIdx + list.length}`,
+            id: `${groupName.toLowerCase().replace(/\s+/g, "-")}-${startIdx + list.length}`,
             tvgId: idMatch ? idMatch[1].trim() : "",
             name: nameMatch ? nameMatch[1].trim() : `${groupName} ${list.length + 1}`,
             group: groupName,
@@ -400,18 +409,29 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
     }
 
     async function loadAllPlaylists() {
-      statusMsg.textContent = "Fetching Romania, Moldova, and Stingray playlists...";
+      statusMsg.textContent = "Fetching playlists...";
       const combined = [];
 
-      for (const region of ["Romania", "Moldova", "Stingray"]) {
-        const url = sources[region];
-        if (!url) continue;
-        try {
-          const res = await fetch(url);
-          if (!res.ok) continue;
-          const text = await res.text();
-          combined.push(...parseM3u(text, region, combined.length));
-        } catch {}
+      const results = await Promise.all(
+        SOURCE_KEYS.map(async (region) => {
+          const url = sources[region];
+          if (!url) return [];
+          try {
+            const res = await fetch(url);
+            if (!res.ok) return [];
+            const text = await res.text();
+            return parseM3u(text, region, 0);
+          } catch {
+            return [];
+          }
+        })
+      );
+
+      for (const list of results) {
+        for (const item of list) {
+          item.id = `ch-${combined.length}`;
+          combined.push(item);
+        }
       }
 
       allChannels = combined;
@@ -462,6 +482,8 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
       if (!ch) return;
       playingId = ch.id;
       const rawUrl = ch.url;
+      currentRawUrl = rawUrl;
+      if (vlcBtn) vlcBtn.href = "vlc://" + rawUrl;
       const streamUrl = proxyPrefix ? proxyPrefix + encodeURIComponent(rawUrl) : rawUrl;
 
       chTitle.textContent = ch.name;
@@ -482,7 +504,7 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
         video.play().then(() => {
           statusMsg.textContent = `LIVE (Native) | ${ch.name}`;
         }).catch(() => {
-          statusMsg.textContent = "Blocked by browser CORS or stream offline - try TV browser or set CORS Proxy in Settings";
+          statusMsg.textContent = "Blocked by browser CORS or stream offline - try Open in VLC";
         });
       };
 
@@ -504,15 +526,6 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
       }
     }
 
-    catBar.querySelectorAll(".cat-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        activeCategory = btn.dataset.cat;
-        catBar.querySelectorAll(".cat-btn").forEach(b => b.classList.toggle("active", b === btn));
-        focusedIdx = 0;
-        renderChannels();
-      });
-    });
-
     searchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value;
       focusedIdx = 0;
@@ -520,6 +533,11 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
     });
 
     refreshBtn.addEventListener("click", loadAllPlaylists);
+    copyUrlBtn.addEventListener("click", () => {
+      if (!currentRawUrl) return;
+      navigator.clipboard?.writeText(currentRawUrl);
+      statusMsg.textContent = "Copied stream URL to clipboard for VLC!";
+    });
     fsBtn.addEventListener("click", () => {
       if (video.requestFullscreen) video.requestFullscreen();
     });
@@ -536,16 +554,14 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
         renderChannels();
       } else if (e.key === "ArrowRight") {
         e.preventDefault();
-        const nextCat = CATEGORIES[(CATEGORIES.indexOf(activeCategory) + 1) % CATEGORIES.length];
-        activeCategory = nextCat;
-        catBar.querySelectorAll(".cat-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === nextCat));
+        activeCategory = CATEGORIES[(CATEGORIES.indexOf(activeCategory) + 1) % CATEGORIES.length];
+        renderCatBar();
         focusedIdx = 0;
         renderChannels();
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();
-        const prevCat = CATEGORIES[(CATEGORIES.indexOf(activeCategory) - 1 + CATEGORIES.length) % CATEGORIES.length];
-        activeCategory = prevCat;
-        catBar.querySelectorAll(".cat-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === prevCat));
+        activeCategory = CATEGORIES[(CATEGORIES.indexOf(activeCategory) - 1 + CATEGORIES.length) % CATEGORIES.length];
+        renderCatBar();
         focusedIdx = 0;
         renderChannels();
       } else if (e.key === "Enter") {

@@ -272,8 +272,8 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
       "Stingray": RAW_GH + "/iptv-org/iptv/master/streams/ca_stingray.m3u",
       "Google TV": RAW_GH + "/iptv-org/iptv/master/streams/us_googletv.m3u",
       "LG US": "https://raw.githubusercontent.com/BuddyChewChew/lg-playlist-generator/refs/heads/main/lg_channels_us.m3u",
-      "LG CA": RAW_GH + "/iptv-org/iptv/master/streams/ca_lg.m3u",
-      "LG UK": RAW_GH + "/iptv-org/iptv/master/streams/gb_lg.m3u",
+      "Pluto US": RAW_GH + "/BuddyChewChew/app-m3u-generator/refs/heads/main/playlists/plutotv_us.m3u",
+      "Plex US": RAW_GH + "/BuddyChewChew/app-m3u-generator/refs/heads/main/playlists/plex_us.m3u",
       "Samsung US": RAW_GH + "/iptv-org/iptv/master/streams/us_samsung.m3u"
     };
 
@@ -289,8 +289,8 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
       Stingray: "",
       "Google TV": "",
       "LG US": "",
-      "LG CA": "",
-      "LG UK": "",
+      "Pluto US": RAW_GH + "/matthuisman/i.mjh.nz/master/PlutoTV/us.xml",
+      "Plex US": RAW_GH + "/matthuisman/i.mjh.nz/master/Plex/us.xml",
       "Samsung US": ""
     };
 
@@ -517,7 +517,7 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
           epgSources[key] = val;
           localStorage.setItem("moontv_multi_epg_sources_v1", JSON.stringify(epgSources));
           settingsStatus.textContent = `Loading EPG guide for ${key}...`;
-          loadAllEpgs().then(() => {
+          Promise.resolve(loadAllEpgs()).then(() => {
             settingsStatus.textContent = `${key} EPG updated (${epgIndex.size} channels with guide data).`;
           });
         });
@@ -525,7 +525,7 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
 
       document.getElementById("reloadAllEpgBtn").addEventListener("click", () => {
         settingsStatus.textContent = "Reloading all EPG TV Guides...";
-        loadAllEpgs().then(() => {
+        Promise.resolve(loadAllEpgs()).then(() => {
           settingsStatus.textContent = `All EPG guides loaded (${epgIndex.size} channels indexed).`;
         });
       });
@@ -694,7 +694,7 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
           hlsInstance = null;
         }
         video.src = streamUrl;
-        video.play().then(() => {
+        Promise.resolve(video.play()).then(() => {
           statusMsg.textContent = `LIVE (Native) | ${ch.name}`;
         }).catch(() => {
           statusMsg.textContent = "Blocked by browser CORS or stream offline - try Open in VLC";
@@ -707,7 +707,7 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
         hlsInstance.attachMedia(video);
         hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
           statusMsg.textContent = `LIVE | ${ch.name}`;
-          video.play().catch(() => {});
+          Promise.resolve(video.play()).catch(() => {});
         });
         hlsInstance.on(Hls.Events.ERROR, (_, data) => {
           if (data.fatal) {

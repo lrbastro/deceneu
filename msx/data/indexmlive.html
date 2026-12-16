@@ -679,8 +679,8 @@ var e,t,r="function"==typeof Symbol?Symbol:{},i=r.iterator||"@@iterator",n=r.toS
       const epgSummary = [
         guide.current ? "Now (" + fmtTime(guide.current.start) + "-" + fmtTime(guide.current.stop) + "): " + guide.current.title : "",
         guide.next ? "Next (" + fmtTime(guide.next.start) + "): " + guide.next.title : ""
-      ].filter(Boolean).join("  â€¢  ");
-      chSub.textContent = epgSummary ? `${ch.group}  â€¢  ${epgSummary}` : `${ch.group}  â€¢  Live Stream`;
+      ].filter(Boolean).join("  -  ");
+      chSub.textContent = epgSummary ? `${ch.group}  -  ${epgSummary}` : `${ch.group}  -  Live Stream`;
       statusMsg.textContent = `Loading ${ch.name}...`;
 
       if (hlsInstance) {
